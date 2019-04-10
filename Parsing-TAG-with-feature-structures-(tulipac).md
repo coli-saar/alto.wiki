@@ -151,11 +151,6 @@ Tulipac will treat this as if you had copied the contents of
 
 
 
-### Putting it all together
-
-You can find [a simple complete grammar](https://bitbucket.org/tclup/tulipac/src/tip/chasing.tag?at=default) to get you started in the source code repository. Try parsing the "der hund jagt den schnellen hasen" (which is grammatical) and "der hund jagt der schnelle hase" (which fails because of case agreement).
-
-
 # FTAG parsing with Alto
 
 To run Alto and parse sentences with a tulipac grammar, start it as follows:
@@ -164,18 +159,67 @@ To run Alto and parse sentences with a tulipac grammar, start it as follows:
 java -cp <alto.jar> de.up.ling.irtg.script.TulipacParser <grammarname>
 ```
 
-where `<alto.jar>` is the filename of your Alto jarfile, and `<grammarname>` is the filename of your tulipac grammar. You should see output that looks like this:
+where `<alto.jar>` is the filename of your Alto jarfile, and `<grammarname>` is the filename of your tulipac grammar. Note that there are two example grammars, `chasing.tag` and `english.tag`, in the `examples` subdirectory of the Alto source code.
+
+You should see output that looks like this:
 
 ```
-$ java -cp alto.jar de.up.ling.irtg.script.TulipacParser english.tag
+$ java -cp alto.jar de.up.ling.irtg.script.TulipacParser chasing.tag
 Alto tulipac-style TAG parser, v1.0
 Type a sentence to parse it, or type 'help' for help.
 
-Reading grammar from /Users/koller/Downloads/english.tag ...
-Done, read grammar in 220 ms
+Reading grammar from examples/chasing.tag ...
+Done, read grammar in 174 ms
 
 parse> 
 ```
 
-You can now type a sentence and hit return to have it parsed by Alto. If Alto found a parse, it will open a window to display the parsing results:
+You can now type a sentence and hit return to have it parsed by Alto. If Alto found a parse, it will open a window to display the parsing results. For instance, for the German sentence "der hund jagt den schnellen hasen" ("the-NOM dog-NOM chases the-ACC quick-ACC rabbit-ACC") with the `chasing.tag` grammar, Alto will show the following result:
 
+[[https://github.com/coli-saar/alto/blob/master/img/tulipac-chasing.png|alt=Alto screenshot]]
+
+Note the `*NOP*` nodes. These are needed because Alto parses an IRTG grammar below the hood, and the TAG-to-IRTG conversion introduces the `*NOP*`s. To read the IRTG derivation tree as a TAG derivation tree, simply ignore all the `*NOP*` nodes. All the other nodes are labeled with the name of an elementary tree, together with the lexical anchor and possibly information about feature values.
+
+If the sentence cannot be parsed, Alto displays an error message that is as helpful as it can make it. For instance, when you parse "der hund jagt der schnelle hase" ("the-NOM dog-NOM chases the-NOM quick-NOM rabbit-NOM"), Alto will show:
+
+```
+parse> der hund jagt der schnelle hase
+computed chart: 53 ms
+filtered chart for feature structures: 23 ms
+Found parses, but they all violate the constraints from the feature structures.
+
+Example of a derivation tree that did not unify:
+
+trans-jagt__
+|---np_n-hund_case__acc_
+|------det-der_case__nom_
+|---------*NOP*_Det_A
+|------*NOP*_N_A
+|------*NOP*_NP_A
+|---*NOP*_V_A
+|---np_n-hase_case__nom_
+|------det-der_case__nom_
+|---------*NOP*_Det_A
+|------aux_adj-schnelle_case__nom_
+|---------*NOP*_Adj_A
+|---------*NOP*_N_A
+|------*NOP*_NP_A
+|---*NOP*_VP_A
+|---*NOP*_S_A
+
+Unification failed at this subtree:
+
+np_n-hund_case__acc_
+|---det-der_case__nom_
+|------*NOP*_Det_A
+|---*NOP*_N_A
+|---*NOP*_NP_A
+
+
+Feature structures for children:
+(1) [n1b: #1 [case: nom], n1t: #1, root: #1]
+(2) [foot: #1, root: #1]
+(3) [foot: #1, root: #1]
+```
+
+Alto first prints a derivation tree that would be grammatical according to the grammar, but had some unifications fail (if such a derivation tree exists). It then points to the node in this derivation tree at which the unification failed. In the example, Alto tried to substitute a determiner "der" in nominative case into the elementary tree for the noun "hund" in accusative case. The feature structure (1) of the "der" subtree has a  `case: nom` entry which did not unify with the requirement of the elementary tree that the determiner should have `case: acc`.
