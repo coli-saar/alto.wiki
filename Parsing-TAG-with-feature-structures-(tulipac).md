@@ -159,7 +159,7 @@ To run Alto and parse sentences with a tulipac grammar, start it as follows:
 java -cp <alto.jar> de.up.ling.irtg.script.TulipacParser <grammarname>
 ```
 
-where `<alto.jar>` is the filename of your Alto jarfile, and `<grammarname>` is the filename of your tulipac grammar. Note that there are two example grammars, `chasing.tag` and `english.tag`, in the `examples` subdirectory of the Alto source code.
+where `<alto.jar>` is the filename of your Alto jarfile, and `<grammarname>` is the filename of your tulipac grammar. Note that there are two example grammars, [chasing.tag](https://github.com/coli-saar/alto/blob/master/examples/chasing.tag) and [english.tag](https://github.com/coli-saar/alto/blob/master/examples/english.tag), in the `examples` subdirectory of the Alto source code.
 
 You should see output that looks like this:
 
