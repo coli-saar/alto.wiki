@@ -1,6 +1,6 @@
-= The Alto Wiki =
+# The Alto Wiki 
 
-This wiki explains how to use the IRTG Tool from the GUI,
+This wiki explains how to use Alto from the GUI,
 from the command line, and as a library.
 
 
