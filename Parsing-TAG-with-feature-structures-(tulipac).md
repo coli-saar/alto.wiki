@@ -174,9 +174,11 @@ Done, read grammar in 174 ms
 parse> 
 ```
 
-You can now type a sentence and hit return to have it parsed by Alto. If Alto found a parse, it will open a window to display the parsing results. For instance, for the German sentence "der hund jagt den schnellen hasen" ("the-NOM dog-NOM chases the-ACC quick-ACC rabbit-ACC") with the `chasing.tag` grammar, Alto will show the following result:
+You can now type a sentence and hit return to have it parsed by Alto. If Alto found a parse, it will open a window to display the parsing results. For instance, for the German sentence "der hund jagt den schnellen hasen" ("the-NOM dog-NOM chases the-ACC quick-ACC rabbit-ACC") with the `chasing.tag` grammar, Alto will show the following result (click on the image to magnify):
 
+<a href="https://github.com/coli-saar/alto/blob/master/img/tulipac-chasing.png">
 [[https://github.com/coli-saar/alto/blob/master/img/tulipac-chasing.png|alt=Alto screenshot]]
+</a>
 
 Note the `*NOP*` nodes. These are needed because Alto parses an IRTG grammar below the hood, and the TAG-to-IRTG conversion introduces the `*NOP*`s. To read the IRTG derivation tree as a TAG derivation tree, simply ignore all the `*NOP*` nodes. All the other nodes are labeled with the name of an elementary tree, together with the lexical anchor and possibly information about feature values.
 
