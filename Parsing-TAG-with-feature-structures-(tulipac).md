@@ -188,6 +188,8 @@ The leftmost pane displays the derivation tree. Most nodes are labeled with the 
 
 The middle pane shows the derived tree at the top. Finally, the rightmost pane shows the feature structures at some of the nodes (n1, n3, ...) of the derivation tree.
 
+Note that Alto grammars are case-sensitive. If your grammar defines the word "john", but not the word "John", Alto will not find a parse for the sentence "John sleeps". You need to parse "john sleeps" instead.
+
 ## Ungrammatical sentences
 
 If the sentence cannot be parsed, Alto displays an error message that is as helpful as it can make it. For instance, when you parse "der hund jagt der schnelle hase" ("the-NOM dog-NOM chases the-NOM quick-NOM rabbit-NOM"), Alto will show:
