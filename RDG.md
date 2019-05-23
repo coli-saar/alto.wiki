@@ -1,6 +1,6 @@
 # Regular Dependency Grammars #
 
-Alto supports grammars in the [Regular Dependency Grammar](https://www.ida.liu.se/~marku61/publications/kuhlmann2010dependency.shtml)  formalism. RDG is a dependency grammar formalism which is strongly equivalent to (slightly restricted) LCFRS; in particular, it can describe non-projective dependency structures.
+Alto supports grammars in the [Regular Dependency Grammar](http://dx.doi.org/10.1007/978-3-642-14568-1)  formalism. RDG is a dependency grammar formalism which is strongly equivalent to (slightly restricted) LCFRS; in particular, it can describe non-projective dependency structures.
 
 ## Grammar format ##
 
@@ -26,7 +26,7 @@ You can load an RDG grammar (with filename extension `.rdg`) from the [Alto GUI]
 
 ## Specialized RDG Parser ##
 
-You can start Alto in a special mode in which you can simply type sentences and they will be parsed with a given RDG grammar. To this end, start Alto as follows:
+Alternatively, you can start Alto in a special mode in which you can simply type sentences and they will be parsed with a given RDG grammar. To this end, start Alto as follows:
 
 ```
 java -cp <alto.jar> de.up.ling.irtg.script.RdgParser <grammar.rdg>
