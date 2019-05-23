@@ -1,4 +1,4 @@
-# Working with Tree Automata #
+# Working with Tree Automata and RTGs #
 
 Alto supports working with weighted [finite tree automata](https://en.wikipedia.org/wiki/Tree_automaton). In particular, these can be read from and written to files, and their languages explored from the [GUI](GUI).
 
@@ -25,11 +25,13 @@ Everything from the symbol `//` until the end of the line, and everything that i
 Save your tree automata in files with the filename extension `.auto`. This will allow Alto to recognize these files as descriptions of tree automata.
 
 
-## Encoding bottom-up automata and RTGs ##
+## Bottom-up automata
 
 Bottom-up tree automata can be easily encoded in the above format: Just read each rule from right to left. Thus, the example automaton above can be read as a bottom-up automaton with rules `f(A,A) -> S` etc. One nontrivial difference between bottom-up and top-down automata is that bottom-up automata can have multiple final states, whereas a top-down automaton can (strictly speaking) have only one initial state. The implementation of tree automata in Alto supports multiple initial/final states; simply put exclamation points on more than one state.
 
-Furthermore, regular tree grammars (RTGs) can be brought into a normal form in which each rule has exactly one terminal symbol. Then the rules of the RTG can be written exactly as above, with `S` and `A` being nonterminal symbols instead of states.
+## Regular tree grammars (RTGs)
+
+Regular tree grammars (RTGs) can be brought into a normal form in which each rule has exactly one terminal symbol. Then the rules of the RTG can be written exactly as above; `S` and `A` are read as nonterminal symbols and not as states. The exclamation point (`S!`) denotes the start symbol.
 
 ## Working with tree automata in Alto ##
 
