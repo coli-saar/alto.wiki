@@ -1,5 +1,3 @@
-# Algebras #
-
 Algebras are the workhorse of the IRTG framework implemented in Alto, because they allow us to use IRTG grammars to represent a large range of possible objects -- e.g., strings, trees, graphs, and so on -- and of relations between them.
 
 Technically, an *algebra* **A** = (A, f1, ..., fn, I) is a collection of some set A of *values*, some set of operation symbols f1, ..., fn, and an interpretation function I. Each operation symbol f is assigned an *arity* ar(f). The operation symbols with their arities make up the [signature](https://en.wikipedia.org/wiki/Signature_(logic)) of the algebra **A**.
