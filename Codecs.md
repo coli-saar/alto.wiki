@@ -1,5 +1,3 @@
-# Codecs #
-
 You can use the classes of the package [de.up.ling.irtg.codec](https://javadoc.jitpack.io/com/github/coli-saar/alto/master-SNAPSHOT/javadoc/de/up/ling/irtg/codec/package-summary.html) to read and write various objects from and to a variety of file formats. An *input codec* will read a string representation of some object from a file (or some other input stream) and return the object, whereas an *output codec* will encode an object as a string representation and write it to a file (or some other output stream).
 
 You can convert an entire corpus from one codec format to another using the [CodecConverter](https://github.com/coli-saar/alto/blob/master/src/main/java/de/up/ling/irtg/script/CodecConverter.java) script.
