@@ -2,7 +2,7 @@
 
 Algebras are the workhorse of the IRTG framework implemented in Alto, because they allow us to use IRTG grammars to represent a large range of possible objects -- e.g., strings, trees, graphs, and so on -- and of relations between them.
 
-Technically, an *algebra* **A** = (A, f1, ..., fn, I) is a collection of some set A, some set of operation symbols f1, ..., fn, and an interpretation function I. Each operation symbol f is assigned an *arity* ar(f). The operation symbols with their arities make up the [signature](https://en.wikipedia.org/wiki/Signature_(logic)) of the algebra **A**.
+Technically, an *algebra* **A** = (A, f1, ..., fn, I) is a collection of some set A of *values*, some set of operation symbols f1, ..., fn, and an interpretation function I. Each operation symbol f is assigned an *arity* ar(f). The operation symbols with their arities make up the [signature](https://en.wikipedia.org/wiki/Signature_(logic)) of the algebra **A**.
 
 The interpretation function maps each symbol f of arity k to a k-place function I(f):A x ... x A -> A. In particular, 0-ary symbols (aka constants) are mapped to elements of A; 1-ary symbols are mapped to unary functions; and so on. We define the *terms* over **A** as all trees over the signature. The interpretation function extends to terms in the obvious way, yielding a function that *evaluates* terms over the signature to values in A.
 
@@ -33,7 +33,7 @@ This is an algebra over Lists of atomic words (strings). Its constants are all p
 
 You can extend Alto with your own algebras. This will allow you to write IRTG grammars which use your algebra. In order to define a new algebra, write a class that extends the abstract base class [Algebra](https://javadoc.jitpack.io/com/github/coli-saar/alto/master-SNAPSHOT/javadoc/de/up/ling/irtg/algebra/Algebra.html) and make sure it is in your classpath. 
 
-A minimal algebra class implements the abstract methods `evaluate`, which interprets the symbols of the algebra's signature as functions from values of the algebra to values of the algebra, and `parseString`, which maps string representations of values in the algebra to the values themselves.
+A minimal algebra class implements the abstract methods `evaluate`, which represents the interpretation function I explained above, and `parseString`, which maps string representations of values in the algebra to the values themselves.
 
 You are welcome to override any of the other methods as well. For instance, you might want to replace the default implementation of `decompose`, which returns relatively inefficient decomposition automata which only support bottom-up queries for rules, with a specialized method that exploits specific details of your algebra (see e.g. how the `StringAlgebra` does this). You can also change the `representAsString` and `visualize` methods to render the values of your algebra in a more human-readable form.
 
