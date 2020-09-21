@@ -1,5 +1,6 @@
 # AMR dependency parsing with a typed semantic algebra (Groschwitz et al ACL 2018) #
 
+**Please note:** This page is out of date since the code moved from BitBucket to GitHub; most of the links are broken. We are working on restoring its functionality.
 
 This is the code used in [AMR Dependency Parsing with a Typed Semantic Algebra](https://aclanthology.coli.uni-saarland.de/papers/P18-1170/p18-1170) by Groschwitz et al.,  ACL 2018.
 Usage instructions, documentation, and links to pre-/postprocessing code will be provided in the coming weeks.
