@@ -1,6 +1,8 @@
 # AMR dependency parsing with a typed semantic algebra (Groschwitz et al ACL 2018) #
 
-**Please note:** This page is out of date since the code moved from BitBucket to GitHub; most of the links are broken. We are working on restoring its functionality.
+**IMPORTANT:** This page is out of date since the code moved from BitBucket to GitHub; most of the links are broken and some data got lost. If you are interested in AM dependency parsing for AMR, have a look at our [am-parser](https://github.com/coli-saar/am-parser) repository, which is a reimplementation and extension of the Groschwitz et al 2018 parser. If you want to replicate the results of Groschwitz et al 2018 exactly, please get in touch with [Jonas Groschwitz](https://github.com/jgroschwitz) or [Meaghan Fowlie](https://github.com/megodoonch)
+
+**--Everything below is kept mostly for internal/historic reasons--**
 
 This is the code used in [AMR Dependency Parsing with a Typed Semantic Algebra](https://aclanthology.coli.uni-saarland.de/papers/P18-1170/p18-1170) by Groschwitz et al.,  ACL 2018.
 Usage instructions, documentation, and links to pre-/postprocessing code will be provided in the coming weeks.
