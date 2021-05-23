@@ -6,7 +6,7 @@ First, [download Alto](Installation) and [take some first steps](GettingStarted)
 
 ## Loading a grammar ##
 
-Load an example grammar that can map between strings and graphs. For instance, you can use the grammar `hrg-iwcs15.irtg` from [alto-examples.zip](https://bitbucket.org/tclup/alto/downloads/alto-examples.zip). Go to File -> Load IRTG and select the grammar file. This should open a window that looks as follows:
+Load an example grammar that can map between strings and graphs. For instance, you can use the grammar `hrg-iwcs15.irtg` from the [Alto examples directory](https://github.com/coli-saar/alto/tree/master/examples). Go to File -> Load IRTG and select the grammar file. This should open a window that looks as follows:
 
 ![Screen Shot 2015-07-26 at 14.03.31.png](https://bitbucket.org/repo/r5rjyK/images/3386846404-Screen%20Shot%202015-07-26%20at%2014.03.31.png)
 
