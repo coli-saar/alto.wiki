@@ -20,30 +20,28 @@ This should bring up the graphical user interface, which is described in more de
 
 # Compile from Source #
 
-Instead of downloading the Jar, you can also compile Alto from source. You need a [Mercurial](https://mercurial.selenic.com/) client and [Apache Maven](https://maven.apache.org/) to do this, in addition to the JDK 8. Be aware that if you use the cutting-edge source code, you will also get cutting-edge bugs.
+Instead of downloading the Jar, you can also compile Alto from source. You need a Git client and have the [Java Development Kit](https://www.oracle.com/java/technologies/downloads/) installed (version 8 or greater).
 
 First, clone the repository:
 ```
 #!shell
 
-hg clone https://www.bitbucket.org/tclup/irtg
+git clone https://github.com/coli-saar/alto
 
 ```
-
-If you need help with this, visit the [Bitbucket 101](https://confluence.atlassian.com/display/BITBUCKET/Bitbucket+101).
 
 This creates a folder `alto` under your current working directory. Change to that folder and build Alto:
 
 ```
 #!shell
-mvn install
+./gradlew build
 
 ```
 
-You will find the results in `target/alto-<version>.jar` (for just the Alto classes themselves) and `target/alto-<version>-jar-with-dependencies.jar` (for a "fat jar" that contains the Alto classes together with all libraries on which Alto depends). You can use `target/alto-<version>-jar-with-dependencies.jar` wherever we say `<alto>.jar` below; for instance, you can do
+You will find the results in `build/libs/alto-<version>.jar` (for just the Alto classes themselves) and `target/alto-<version>-all.jar` (for a "fat jar" that contains the Alto classes together with all libraries on which Alto depends). You can use `target/alto-<version>-all.jar` wherever we say `<alto>.jar` below; for instance, you can do
 
 ```
 #!shell
-java -jar target/alto-<version>-jar-with-dependencies.jar
+java -jar target/alto-<version>-all.jar
 ```
 
