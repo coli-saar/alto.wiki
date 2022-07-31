@@ -10,7 +10,6 @@ Alto requires a current (1.8) version of the [Java Runtime Environment (JRE)](ht
 Once you have downloaded `<alto>.jar`, see if you can start it:
 
 ```
-#!shell
 java -jar <alto>.jar
 
 ```
@@ -24,8 +23,6 @@ Instead of downloading the Jar, you can also compile Alto from source. You need 
 
 First, clone the repository:
 ```
-#!shell
-
 git clone https://github.com/coli-saar/alto
 
 ```
@@ -33,7 +30,6 @@ git clone https://github.com/coli-saar/alto
 This creates a folder `alto` under your current working directory. Change to that folder and build Alto:
 
 ```
-#!shell
 ./gradlew build
 
 ```
@@ -41,7 +37,6 @@ This creates a folder `alto` under your current working directory. Change to tha
 You will find the results in `build/libs/alto-<version>.jar` (for just the Alto classes themselves) and `target/alto-<version>-all.jar` (for a "fat jar" that contains the Alto classes together with all libraries on which Alto depends). You can use `target/alto-<version>-all.jar` wherever we say `<alto>.jar` below; for instance, you can do
 
 ```
-#!shell
 java -jar target/alto-<version>-all.jar
 ```
 
