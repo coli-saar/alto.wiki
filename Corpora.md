@@ -1,4 +1,4 @@
-This section will explain some core concepts related to corpora. There are two types of corpora: unannotated and annotated.
+This section will explain how Alto represents corpora in files. There are two types of corpora: unannotated and annotated.
 
 ## Unannotated Corpora ##
 
