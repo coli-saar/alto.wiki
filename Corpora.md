@@ -13,15 +13,22 @@ Unannotated corpora which take the following form:
 /// interpretation i: class de.up.ling.irtg.algebra.StringAlgebra
 
 the woman watches the woman
+the man watches the man
 ```
 
-"///" indicates a comment (the sequence used for comments is the sequence of characters used in first sequence of non-whitespace character in the first line). In the first line the comment must always be followed by "IRTG unannotated corpus file, v1.0". Before the corpus begins it is necessary to declare all the interpretations which occur in a corpus with lines of the form ``` interpretation i: class de.up.ling.irtg.algebra.StringAlgebra ``` A corpus can declare an arbitrary number of interpretations. Observations must be separated by an empty line and each non-empty line declares an object that is part of an observation tuple. Each tuple must contain exactly as many objects as there are interpretations. The n-th object will be interpreted (and parsed) as an object from the n-th interpretation.
+"///" indicates a comment (you can freely choose the comment symbol -- it is the start of the first non-blank line in the file).
 
-A corpus is only meaningful when it is opened with an IRTG, which can be used to parse observations.
+In the first line the comment must always be followed by "IRTG unannotated corpus file, v1.0". 
+
+Before the corpus begins it is necessary to declare all the interpretations that are present in the instances of this corpus. This can be any nonempty subset of the grammar with which you'll want to process the corpus. In the example, we are declaring an interpretation `i` over the string algebra.
+
+The rest of the file then contains the instances of the corpus. Each instance consists of as many lines as you declared interpretations in the corpus header, in the same order in which you declared them. Thus, the example corpus has two instances.
+
+Blank lines and lines starting with the comment symbol are ignored when Alto reads the corpus.
 
 ## Annotated Corpora ##
 
-An annotated corpus takes the form:
+An annotated corpus contains an IRTG derivation tree for each instance, in addition to the values on the interpretations. It looks as follows:
 
 ```
 /// IRTG annotated corpus file, v1.0
@@ -36,4 +43,8 @@ Pierre Vinken , 61 years old , will join the board as a nonexecutive director No
 S(NP-SBJ(NP(NNP(Pierre),NNP(Vinken)),','(','),ADJP(NP(CD('61'),NNS(years)),JJ(old)),','(',')),VP(MD(will),VP(VB(join),NP(DT(the),NN(board)),PP-CLR(IN(as),NP(DT(a),JJ(nonexecutive),NN(director))),NP-TMP(NNP('Nov.'),CD('29')))),'.'('.'))
 r28(r10(r3(r1,r2),r4,r9(r7(r5,r6),r8),r4),r26(r11,r25(r12,r15(r13,r14),r21(r16,r20(r17,r18,r19)),r24(r22,r23))),r27)
 ```
-The first line must always contain ``` IRTG annotated corpus file, v1.0 ```. Every instance needs to end with a derivation tree which is taken from the IRTG it is associated with. This is taken to be the "correct" analysis for the input.
+
+The first line must always contain `IRTG annotated corpus file, v1.0`. You declare interpretations as in the unannotated case above.
+
+Each instance consists of one line per interpretation, followed by one line for the derivation tree of an IRTG representing the "correct" analysis for the instance. This can be useful e.g. for maximum likelihood estimation with respect to a given IRTG. The derivation tree always comes last in each instance.
+
