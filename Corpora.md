@@ -1,8 +1,8 @@
-This section will explain some core concepts related to corpora. There are two types of corpora. Unannotated corpora and annotated corpora.
+This section will explain some core concepts related to corpora. There are two types of corpora: unannotated and annotated.
 
 ## Unannotated Corpora ##
 
-Unannotated corpora which take the following form:
+Unannotated corpora take the following form:
 
 ```
 /// IRTG unannotated corpus file, v1.0
