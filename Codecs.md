@@ -25,7 +25,7 @@ For reference, here are the codecs that are currently defined in Alto. Each line
 
 ## Output codecs ##
 
-There are fewer output codecs than input codecs, because many classes (such as InterpretedTreeAutomaton and TreeAutomaton) simply have toString methods that Alto calls to generate string representations for such objects. The output codecs below are mostly useful when several useful string representations are available for the same class of objects.
+There are fewer output codecs than input codecs, because many classes (such as InterpretedTreeAutomaton and TreeAutomaton) simply have toString methods that Alto calls to generate string representations for such objects. Furthermore, most input codecs convert grammars of various formalisms into IRTGs, and this is much easier than converting IRTGs back into the other formalisms. The output codecs below are mostly useful when several useful string representations are available for the same class of objects.
 
 Note that you can right-click on any value in the Alto GUI (i.e., the contents of the "value" panel in the derivation view) to display a context menu which lets you copy a string representation of that value to the clipboard. The context menu will contain all output codecs that are suitable for the type of that value.
 
