@@ -1,6 +1,6 @@
-Alto can parse tree-adjoining grammars [with feature structures](http://www.coli.uni-saarland.de/~koller/showpaper.php?id=ftag-irtg-17) (FTAG). It performs feature unification based on the parse chart and not on the enumerated derivation trees. As far as we know, it is the fastest FTAG parser that currently exists.
+Alto can parse tree-adjoining grammars [with feature structures](https://aclanthology.org/W17-6201.pdf) (FTAG). It performs feature unification based on the parse chart and not on the enumerated derivation trees. As far as we know, it is the fastest FTAG parser that currently exists.
 
-The simplest way to write an FTAG grammar for use with Alto is in a format called `tulipac`. The name comes from the [tulipac](https://github.com/coli-saar/tulipac) tool, which compiles grammars in a human-readable format to the XML files required by the [TuLiPA](https://sourcesup.cru.fr/tulipa/) parser (which is slower than Alto). Below we describe the tulipac format. You can also directly use Alto to parse an IRTG grammar with a `FeatureStructureAlgebra`.
+The simplest way to write an FTAG grammar for use with Alto is in a format called `tulipac`. The name comes from the [tulipac](https://github.com/coli-saar/tulipac) tool, which compiles grammars in a human-readable format to the XML files required by the [TuLiPA](https://sourcesup.renater.fr/www/tulipa/wiki.html) parser (which is slower than Alto). Below we describe the tulipac format. You can also directly use Alto to parse an IRTG grammar with a `FeatureStructureAlgebra`.
 
 # Tulipac grammar format
 
