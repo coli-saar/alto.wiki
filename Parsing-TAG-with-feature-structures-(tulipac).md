@@ -19,7 +19,8 @@ Identifiers and other strings in the grammar must start with an
 alphabetical ASCII character, e.g. A-Z and a-z. All further characters
 in the identifier can be A-Z, a-z, or 0-9. If you would like to
 include whitespace, special characters, or non-ASCII characters
-(e.g. Umlauts) in your identifier, enclose it with single quotes
+(e.g. Umlauts) in your identifier, of if you would like to start
+the identifier with a number (e.g. `[person='1']`), enclose it with single quotes
 ('like this') or double quotes ("like this").
 
 ### Trees
