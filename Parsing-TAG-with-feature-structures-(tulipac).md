@@ -15,13 +15,16 @@ may be interleaved in any order:
 Anything that follows two double slashes `//` up to the end of the
 line is considered a comment, as in Java or C++ programs.
 
-Identifiers and other strings in the grammar must start with an
+All symbols in the grammar (e.g. tree or tree family names,
+words and lemmas, feature names and feature values, etc.)
+must start with an
 alphabetical ASCII character, e.g. A-Z and a-z. All further characters
-in the identifier can be A-Z, a-z, or 0-9. If you would like to
+in the symbol can be A-Z, a-z, or 0-9. If you would like to
 include whitespace, special characters, or non-ASCII characters
-(e.g. Umlauts) in your identifier, of if you would like to start
-the identifier with a number (e.g. `[person='1']`), enclose it with single quotes
+(e.g. Umlauts) in your symbol, of if you would like to start
+the symbol with a number, enclose it with single quotes
 ('like this') or double quotes ("like this").
+For example, you can write `[person='1']`.
 
 ### Trees
 
