@@ -12,7 +12,7 @@ The file dialogue offers all the options that are present in the main [GUI windo
 
 The tools dialogue option 'Show Language' brings up the [Language Window](LanguageWindow) for the the IRTG. The 'Parse' option brings up the following window:
 
-<img src="https://raw.githubusercontent.com/coli-saar/alto/master/img/wiki/language-window.png" width="800px" />
+<img src="https://raw.githubusercontent.com/coli-saar/alto/master/img/wiki/parse-window.png" width="800px" />
 
 In this window you can type in inputs for which the IRTG has an interpretation. Type in the inputs desired and ALTO will attempt to find a rule tree from the underlying tree automaton that is mapped by the interpretations to the specified inputs. The tool then opens a [Tree Automaton Window](TreeAutomatonWindow). Where the given tree automaton generates all the rule trees that fit the requirements.
 
