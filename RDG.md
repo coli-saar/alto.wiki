@@ -34,10 +34,10 @@ java -cp <alto.jar> de.up.ling.irtg.script.RdgParser <grammar.rdg>
 
 where `<alto.jar>` is the name of your Alto Jarfile, and `<grammar.rdg>` is the filename of your RDG grammar. This will open an interactive parser shell which looks as follows:
 
-![Screen Shot 2017-05-29 at 21.44.45.png](https://bitbucket.org/repo/r5rjyK/images/3333824817-Screen%20Shot%202017-05-29%20at%2021.44.45.png)
+<img src="https://raw.githubusercontent.com/coli-saar/alto/master/img/wiki/rdg-shell.png" width="800px" />
 
 You can then type a sentence, and Alto will try to parse it. If parsing succeeded, Alto will show a window in which you can scroll through the different parses:
 
-![Screen Shot 2017-05-29 at 21.44.52.png](https://bitbucket.org/repo/r5rjyK/images/2250917142-Screen%20Shot%202017-05-29%20at%2021.44.52.png)
+<img src="https://raw.githubusercontent.com/coli-saar/alto/master/img/wiki/rdg-parse.png" width="800px" />
 
 You can type `quit` to exit the parser shell, and `help` to get help on the commands you can use within the parser shell.
