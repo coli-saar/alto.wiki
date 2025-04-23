@@ -73,6 +73,13 @@ FSs, both FSs are assumed to be empty.
 The values val1, val2, etc. in a feature structure may either be identifiers (such as `plural`)
 or variables (such as `?case`).
 
+**Important note for participants in the "Grammatikformalismen" class:**
+In this class, we defined that roots of elementary trees only have a bottom feature structure, and
+substitution and foot nodes have only a top feature structure. This is in contrast to Alto's definition,
+which assumes that every node has both a top and a bottom feature structure. The easiest way to
+work around this difference is to leave the top feature structure of every root and the bottom
+feature structures of every substitution and foot node empty; in this case, the two definitions coincide.
+
 **Important:** Alto assumes that the start symbol of your grammar (which must appear at the root of the derived tree) is `S` (uppercase). If you get unexpected parsing errors, check whether you have used lowercase `s` instead.
 
 ### Tree Families
